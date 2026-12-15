@@ -818,7 +818,9 @@
         elements.metrics.hidden = false;
         elements.chartsGrid.hidden = false;
 
-        const chartProfiles = [...categoryProfiles, ...numericProfiles].slice(0, 6);
+        const chartProfiles = [...categoryProfiles, ...numericProfiles]
+          .filter((profile) => profile.field.toLocaleLowerCase("es") !== "código")
+          .slice(0, 6);
         chartProfiles.forEach(createChartCard);
 
         requestAnimationFrame(() => {
